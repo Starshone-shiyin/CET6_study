@@ -1133,14 +1133,16 @@ function renderExamSection(section) {
 
 function renderAudioPlayer(item) {
   const file = escapeHtml(item.audio_file || "音频文件");
-  if (!HAS_LOCAL_SERVER) {
+  const audioUrl = item.audio_url || "";
+  const isStaticAudio = audioUrl.startsWith("audio/");
+  if (!HAS_LOCAL_SERVER && !isStaticAudio) {
     return `
       <p>${file}</p>
       <p class="static-note">GitHub Pages 静态版不托管本地 MP3，请在本地服务模式播放音频。</p>
     `;
   }
   return `
-    <audio controls preload="metadata" src="${escapeHtml(item.audio_url || "")}"></audio>
+    <audio controls preload="metadata" src="${escapeHtml(audioUrl)}"></audio>
     <p>${file}</p>
   `;
 }
