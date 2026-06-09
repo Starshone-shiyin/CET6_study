@@ -1,0 +1,14 @@
+.env
+.DS_Store
+Thumbs.db
+
+__pycache__/
+*.py[cod]
+
+output/
+test-results/
+
+user_state*.json
+*.bak-before-*
+data/*.bak-*.json
+

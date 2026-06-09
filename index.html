@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CET6 Practice</title>
+  <link rel="stylesheet" href="styles.css?v=20260606-v11">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>CET6 Practice</h1>
+      <p>可复用六级练习框架：选择题目，限时作答，交卷后查看得分与解析。</p>
+    </div>
+    <div class="header-actions">
+      <div class="top-timer" aria-label="计时器">
+        <button id="timerDisplay" class="timer-display" type="button" title="点击设置计时时间">
+          <span id="timerProgress" class="timer-progress"></span>
+          <span id="timer" class="timer-time">08:00</span>
+        </button>
+        <div class="timer-actions">
+          <button id="startTimer" class="timer-icon" type="button" title="启动" aria-label="启动"><span class="icon-play"></span></button>
+          <button id="pauseTimer" class="timer-icon" type="button" title="暂停" aria-label="暂停"><span class="icon-pause"></span></button>
+          <button id="resetTimer" class="timer-icon" type="button" title="重置" aria-label="重置"><span class="icon-reset"></span></button>
+        </div>
+      </div>
+      <button id="toggleSplitView" class="secondary" type="button">左右分栏</button>
+      <button id="toggleReadingMode" class="secondary" type="button">阅读模式</button>
+      <button id="openDataOverview" class="secondary" type="button">数据总览</button>
+      <button id="openLlmSettings" class="secondary" type="button">配置LLM</button>
+      <button id="resetProgress" class="secondary" type="button">清空进度</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>练习选择</h2>
+        <div id="setList" class="set-list"></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div id="emptyState" class="empty-state">
+        <h2>选择一套练习开始</h2>
+        <p>学生版可直接做题；交卷后会显示得分、正确答案和错题解析。</p>
+      </div>
+
+      <article id="practiceView" class="practice-view hidden">
+        <div class="practice-title">
+          <div>
+            <h2 id="practiceTitle"></h2>
+            <p id="practiceMeta"></p>
+          </div>
+          <button id="submitPractice" type="button">交卷评分</button>
+        </div>
+
+        <section class="card">
+          <h3 id="contentPanelTitle">Passage</h3>
+          <div id="passage" class="passage"></div>
+        </section>
+
+        <section class="card">
+          <h3 id="sourcePanelTitle">Word Bank</h3>
+          <ol id="sourceList" class="word-bank"></ol>
+        </section>
+
+        <section id="answerCard" class="card">
+          <h3>Answer Sheet</h3>
+          <div id="answerSheet" class="answer-sheet"></div>
+        </section>
+
+        <section id="resultCard" class="card hidden">
+          <h3>Result</h3>
+          <div id="scoreLine" class="score-line"></div>
+          <div id="analysisTable"></div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <div id="llmSettingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="llmSettingsTitle">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <section class="modal-panel llm-panel">
+      <div class="modal-title">
+        <h2 id="llmSettingsTitle">配置 LLM 批改</h2>
+        <button id="closeLlmSettings" class="secondary" type="button">关闭</button>
+      </div>
+      <label for="llmBaseUrl">Base URL</label>
+      <input id="llmBaseUrl" type="text" autocomplete="off" placeholder="https://api.deepseek.com">
+      <label for="llmModel">Model</label>
+      <select id="llmModel">
+        <option value="deepseek-v4-flash">DeepSeek V4 Flash</option>
+        <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
+      </select>
+      <label for="llmApiKey">API Key</label>
+      <input id="llmApiKey" type="password" autocomplete="off" placeholder="留空则保留当前配置">
+      <div class="llm-actions">
+        <button id="saveLlmConfig" type="button">保存配置</button>
+      </div>
+      <p id="llmConfigStatus">未读取配置</p>
+    </section>
+  </div>
+
+  <div id="dataOverviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dataOverviewTitle">
+    <div class="modal-backdrop" data-close-overview="true"></div>
+    <section class="modal-panel overview-panel">
+      <div class="modal-title">
+        <h2 id="dataOverviewTitle">数据总览</h2>
+        <button id="closeDataOverview" class="secondary" type="button">关闭</button>
+      </div>
+      <div id="dataOverviewContent"></div>
+    </section>
+  </div>
+
+  <script src="app.js?v=20260606-v11"></script>
+</body>
+</html>
